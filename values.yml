@@ -1,0 +1,31 @@
+# Expose Prometheus via NodePort (pinned to the port you were assigned)
+prometheus:
+  service:
+    type: NodePort
+    nodePort: 30090
+
+# Expose Grafana via NodePort (pinned to the port you were assigned)
+grafana:
+  service:
+    type: NodePort
+    nodePort: 30868
+
+# Disable control-plane scrapers that bind to 127.0.0.1 in local/VM clusters
+kubeControllerManager:
+  enabled: false
+
+kubeScheduler:
+  enabled: false
+
+kubeProxy:
+  enabled: false
+
+kubeEtcd:
+  enabled: false
+
+# Disable the default alert rules for the disabled components
+defaultRules:
+  rules:
+    etcd: false
+    kubeControllerManager: false
+    kubeScheduler: false
